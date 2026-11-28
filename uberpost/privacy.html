@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우버 포스트 개인정보처리방침</title>
+<style>
+:root { --bg:#fbfaf7; --ink:#1f2328; --sub:#5b6069; --line:#e6e2d8; --accent:#c98a00; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17191c; --ink:#eceff3; --sub:#a4abb5; --line:#2c3036; --accent:#f2b632; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.75 "Pretendard","Malgun Gothic",system-ui,sans-serif; }
+main { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
+h1 { font-size:1.8rem; margin:0 0 4px; }
+h2 { font-size:1.15rem; margin:32px 0 8px; }
+.sub { color:var(--sub); margin:0 0 24px; }
+ul { padding-left:1.2em; } li { margin:4px 0; }
+code { font-size:.92em; word-break:break-all; }
+a { color:var(--accent); }
+hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>우버 포스트 개인정보처리방침</h1>
+  <p class="sub">시행일: 2026년 11월 29일 · 적용 대상: 우버 포스트(UberPost) Windows 앱</p>
+
+  <h2>1. 개발자 서버가 없습니다</h2>
+  <p>우버 포스트는 개발자가 운영하는 서버를 쓰지 않습니다. 메모와 설정은 사용자의 PC와, 사용자가 구글 동기화를 켠 경우 <strong>사용자 본인의 구글 드라이브</strong>에만 저장됩니다. 개발자는 사용자의 메모나 계정 정보를 받거나 볼 수 없습니다.</p>
+
+  <h2>2. 구글에 요청하는 권한</h2>
+  <p>구글 동기화를 켜면 다음 권한만 요청합니다.</p>
+  <ul>
+    <li><code>openid</code>, <code>email</code> — 어떤 구글 계정으로 로그인했는지 앱 설정 화면에 보여 주기 위해</li>
+    <li><code>https://www.googleapis.com/auth/drive.appdata</code> — 구글 드라이브의 <em>앱 전용 숨김 공간</em>(appDataFolder)에 메모 파일을 읽고 쓰기 위해</li>
+  </ul>
+  <p>이 권한으로는 사용자의 다른 드라이브 파일, 메일, 캘린더, 연락처에 접근할 수 없으며, 우버 포스트도 접근하지 않습니다.</p>
+
+  <h2>3. 저장하는 데이터</h2>
+  <ul>
+    <li>사용자가 쓴 메모(내용, 색, 그룹, 창 위치 등)와 앱 설정 — 메모 1개당 JSON 파일 1개</li>
+    <li>저장 위치: 사용자 PC(프로그램 폴더 아래 <code>data</code>)와, 구글 동기화를 켠 경우 사용자 구글 드라이브의 앱 전용 숨김 공간</li>
+    <li>비밀번호를 건 메모는 PC에서 암호화(Argon2id + XChaCha20-Poly1305)한 뒤 저장하므로 드라이브에 올라가도 비밀번호 없이는 읽을 수 없습니다.</li>
+  </ul>
+
+  <h2>4. 로그인 정보</h2>
+  <p>구글 로그인 토큰은 사용자 PC의 <code>%LOCALAPPDATA%\UberPost</code>에 Windows 데이터 보호(DPAPI)로 암호화해 보관하며, 구글 서버와 통신할 때 외에는 어디에도 보내지 않습니다.</p>
+
+  <h2>5. 공유·판매·광고</h2>
+  <p>우버 포스트는 구글 API로 받은 정보를 제3자에게 넘기거나 판매하지 않으며, 광고나 분석에 쓰지 않습니다. 사람이 사용자 데이터를 읽지 않습니다.</p>
+  <p>우버 포스트가 Google API로부터 받은 정보를 사용하고 다른 앱으로 전송하는 방식은 제한된 사용(Limited Use) 요구사항을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>을 따릅니다.</p>
+
+  <h2>6. 연결 끊기와 삭제</h2>
+  <ul>
+    <li>앱에서: 설정 › 동기화·백업 › 로그아웃 (PC의 로그인 토큰을 지우고 구글에 토큰 폐기를 요청)</li>
+    <li>구글 계정에서: <a href="https://myaccount.google.com/connections">Google 계정 › 서드 파티 연결</a>에서 우버 포스트 연결 해제</li>
+    <li>드라이브에 저장된 앱 데이터 삭제: drive.google.com › 설정 › 앱 관리 › 우버 포스트 › 숨겨진 앱 데이터 삭제</li>
+    <li>PC의 메모 삭제: 프로그램 폴더의 <code>data</code> 폴더를 지우면 됩니다.</li>
+  </ul>
+
+  <h2>7. 문의</h2>
+  <p>이 방침에 대한 문의: <a href="mailto:eunhasoo@gmail.com">eunhasoo@gmail.com</a></p>
+
+  <hr>
+
+  <h1>UberPost Privacy Policy</h1>
+  <p class="sub">Effective: November 29, 2026 · Applies to the UberPost Windows app</p>
+  <ul>
+    <li><strong>No developer server.</strong> Notes and settings are stored only on the user's PC and, when Google sync is turned on, in the user's own Google Drive. The developer never receives or sees user notes or account data.</li>
+    <li><strong>Google scopes:</strong> <code>openid</code> and <code>email</code> (to show which account is signed in) and <code>https://www.googleapis.com/auth/drive.appdata</code> (to read and write the app's own files in the hidden application data folder of the user's Drive). UberPost does not access any other Drive files, mail, calendar or contacts.</li>
+    <li><strong>Data stored:</strong> the user's notes and app settings, one JSON file per note. Password-protected notes are encrypted on the PC (Argon2id + XChaCha20-Poly1305) before they are saved or uploaded.</li>
+    <li><strong>Sign-in token:</strong> kept on the user's PC in <code>%LOCALAPPDATA%\UberPost</code>, encrypted with Windows DPAPI, and sent only to Google.</li>
+    <li><strong>No sharing or selling.</strong> Data obtained from Google APIs is not transferred to third parties, sold, or used for advertising or analytics, and is not read by humans.</li>
+    <li>UberPost's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+    <li><strong>Disconnect and delete:</strong> sign out in Settings › Sync & Backup, remove access at <a href="https://myaccount.google.com/connections">Google Account › Third-party connections</a>, and delete the hidden app data at drive.google.com › Settings › Manage apps › UberPost.</li>
+    <li><strong>Contact:</strong> <a href="mailto:eunhasoo@gmail.com">eunhasoo@gmail.com</a></li>
+  </ul>
+  <p><a href="index.html">← 우버 포스트 소개 / About UberPost</a></p>
+</main>
+</body>
+</html>
